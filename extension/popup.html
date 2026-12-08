@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MailSentinel</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand-mark">M</div>
+      <div>
+        <h1>MailSentinel</h1>
+        <p class="subtitle">Gmail security & automation</p>
+      </div>
+      <span id="status" class="status">Checking</span>
+    </header>
+
+    <section class="account">
+      <span class="eyebrow">CONNECTED ACCOUNT</span>
+      <strong id="accountEmail">Checking Gmail...</strong>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Total</span><strong id="total">—</strong></article>
+      <article class="stat danger"><span>Spam</span><strong id="spam">—</strong></article>
+      <article class="stat safe"><span>Not spam</span><strong id="notSpam">—</strong></article>
+    </section>
+
+    <div class="section-heading">
+      <h2>Actions</h2>
+      <button id="refreshBtn" class="text-button">Refresh report</button>
+    </div>
+
+    <button id="previewReadBtn" class="action">
+      <span><b>Preview read Inbox emails</b><small>See how many would move to Trash</small></span>
+      <span>›</span>
+    </button>
+    <div id="readPreview" class="preview hidden"></div>
+    <div id="readConfirm" class="confirm-row hidden">
+      <input id="moveInput" placeholder="Type MOVE">
+      <button id="moveBtn" class="warning-btn">Move</button>
+    </div>
+
+    <button id="previewTrashBtn" class="action">
+      <span><b>Preview Trash cleanup</b><small>Inspect up to 3 messages</small></span>
+      <span>›</span>
+    </button>
+    <div id="trashPreview" class="preview hidden"></div>
+    <div id="deleteConfirm" class="confirm-row hidden">
+      <input id="deleteInput" placeholder="Type DELETE">
+      <button id="deleteBtn" class="danger-btn">Delete</button>
+    </div>
+
+    <button id="sendTestBtn" class="action">
+      <span><b>Send test email</b><small>Uses recipient configured on backend</small></span>
+      <span>›</span>
+    </button>
+
+    <p id="message" class="message" role="status">Starting MailSentinel...</p>
+    <footer>Local backend · Gmail API · You control every action</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
